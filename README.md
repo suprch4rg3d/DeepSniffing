@@ -246,9 +246,9 @@ tables, writes one JSON under `output/analysis/`, and several draw a figure unde
 
 The notebooks read the committed files and draw the figures. `00_data_overview` is the data, and
 `analysis_classifier`, `analysis_generator`, `analysis_representations`, `analysis_ablation`,
-`analysis_generated` and `analysis_hidden` take one claim each. `final_report` is the graded document.
-`deepsniffing-on-colab` runs the whole pipeline on an L4, and `batch-budget-experiment-on-colab` compares two
-attention budgets. None of them stores outputs.
+`analysis_generated`, `analysis_hidden` and `analysis_budget` take one claim each. `final_report` is the graded
+document. `deepsniffing-on-colab` runs the whole pipeline on an L4, and `batch-budget-experiment-on-colab` is
+the two-arm run itself, the one notebook that keeps its outputs. None of the others stores outputs.
 
 ## Glossary
 

@@ -47,7 +47,7 @@ target-version = "py313"
 line-length = 100
 # The Colab notebook is glue, and its code cells are kept free of blank lines on purpose, which the
 # formatter and the import sorter both want to put back.
-extend-exclude = ["notebooks", "output/analysis/*.ipynb"]
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 # Safety (defaults) + import sorting, modern syntax, common bugs

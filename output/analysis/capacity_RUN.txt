@@ -1,0 +1,5 @@
+commit: 7e9bed3acbed6673498f5ba6ee1e328c89f7c920
+date: 2026-12-05T20:29:24+00:00
+gpu: NVIDIA L4
+torch: 2.14.1+cu130
+scale: dev

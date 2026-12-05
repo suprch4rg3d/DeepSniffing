@@ -55,10 +55,32 @@ def read_baseline() -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
+def read_budget() -> dict | None:
+    """The two-arm batch experiment, if it has been run. It is written by the Colab notebook."""
+    path = OUTPUT_DIR.parent / "analysis" / "budget.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
 def read_eda() -> dict | None:
     """The data summary, if it has been built. It is written by ``scripts.analysis.eda``."""
     path = OUTPUT_DIR.parent / "analysis" / "eda.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def budget_table(budget: dict) -> str:
+    """What each batch size cost in time and memory, and what it reached in four epochs."""
+    rows = [
+        "| texts per step | minutes for four epochs | minutes per epoch | peak memory (MB) "
+        "| validation after four epochs |",
+        "|---|---|---|---|---|",
+    ]
+    for found in budget.values():
+        rows.append(
+            f"| {found['batch_size']} | {found['seconds'] / 60:.1f} "
+            f"| {found['seconds_per_epoch'] / 60:.1f} | {found['peak_memory_mb']} "
+            f"| {found['validation'][-1]:.4f} |"
+        )
+    return "\n".join(rows)
 
 
 def eda_table(eda: dict) -> str:
@@ -178,6 +200,19 @@ def main() -> int:
                 "",
                 per_token_table(shown["per_token"][:10]),
             ]
+    budget = read_budget()
+    if budget:
+        text += [
+            "",
+            "## What the batch size buys",
+            "",
+            budget_table(budget),
+            "",
+            "Four epochs at each setting, same seed and data. The small batch ends lower because it takes four "
+            "times the optimizer steps; the larger batch wins per minute. The attention budget does not bind on "
+            "these molecules, so this is a batch size comparison. `notebooks/analysis_budget.ipynb` reads the "
+            "same file.",
+        ]
     (folder / "results.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     print(f"wrote {folder / 'results.md'}")
     return 0

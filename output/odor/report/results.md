@@ -58,3 +58,12 @@
 | bean green bean | 0.199 | 1 |
 | tart | 0.225 | 1 |
 | peppery | 0.254 | 1 |
+
+## What the batch size buys
+
+| texts per step | minutes for four epochs | minutes per epoch | peak memory (MB) | validation after four epochs |
+|---|---|---|---|---|
+| 64 | 103.4 | 25.9 | 1788 | 0.8154 |
+| 256 | 37.6 | 9.4 | 7102 | 0.8338 |
+
+Four epochs at each setting, same seed and data. The small batch ends lower because it takes four times the optimizer steps; the larger batch wins per minute. The attention budget does not bind on these molecules, so this is a batch size comparison. `notebooks/analysis_budget.ipynb` reads the same file.

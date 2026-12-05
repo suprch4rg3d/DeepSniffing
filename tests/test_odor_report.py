@@ -154,6 +154,19 @@ def test_the_baseline_table_puts_the_two_models_side_by_side():
     assert "| test | 0.736 | 0.811 | 0.261 | 0.268 |" in report.baseline_table(baseline, classifier)
 
 
+def test_the_budget_table_shows_what_each_batch_size_cost():
+    budget = {
+        "64": {
+            "batch_size": 64,
+            "seconds": 6206.2,
+            "seconds_per_epoch": 1551.5,
+            "peak_memory_mb": 1788,
+            "validation": [0.8154],
+        }
+    }
+    assert "| 64 | 103.4 | 25.9 | 1788 | 0.8154 |" in report.budget_table(budget)
+
+
 def test_the_data_table_counts_what_the_run_learned_from():
     eda = {
         "molecules": 7516,

@@ -198,6 +198,12 @@ What the generator writes, 200 molecules a request, for `fruity`, `woody`, `musk
 `minty`: valid 1.00, unique 0.89 to 1.00, novel 0.70 to 0.86, median weight 148 to 228 and 0 to 2% above 350 (the
 full table is in `output/odor/report/results.md`).
 
+**Against the held-out real molecules.** A separate L4 run wrote 200 molecules for five single tokens and the empty
+request. For fruity, musk, sulfurous and minty the written molecules sit closer to the held-out molecules that carry
+the token than a random held-out set does: 0.51 against 0.37, 0.48 against 0.21, 0.33 against 0.24 and 0.40 against
+0.25. Woody reverses, 0.31 against 0.35. Exact copies of fine-tuning training molecules are 10 to 24 percent. The
+CPU forty-molecule record stays in `generated_vs_real.json`; the L4 run is `generated_vs_real_l4.json`.
+
 | classifier | molecules | ROC-AUC | average precision |
 |---|---|---|---|
 | validation | 352 | 0.832 | 0.224 |

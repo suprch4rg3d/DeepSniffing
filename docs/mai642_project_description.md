@@ -121,8 +121,9 @@ added as a third.
   shift at every layer, so a latent code can use the same mechanism. The risk is posterior collapse: a
   strong autoregressive decoder tends to ignore the latent code unless it is trained against it. A
   negative result is a result.
-- **A larger model.** Still open. Pretraining stopped improving at 6.3 million parameters, so scale is
-  the lever left for the generator; the batch experiment does not answer it.
+- **A larger model.** Tested at dev scale. A 4.9-times model, 31.0 million parameters, lowered validation loss by
+  0.0361 after eight epochs on the 500,000-molecule dev copy, at 2.35 times the time and 2.05 times the memory.
+  The full-scale comparison is still open; 24 epochs of the large model would take about nine hours on an L4.
 
 ## 6. Limits
 

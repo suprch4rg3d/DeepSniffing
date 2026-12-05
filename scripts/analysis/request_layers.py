@@ -1,6 +1,6 @@
 """Where the request acts: how strongly each adapter changes the state, layer by layer.
 
-Issue #9. Each of the six adapters turns the mean of the requested odor tokens into a scale and a shift, and the
+Each of the six adapters turns the mean of the requested odor tokens into a scale and a shift, and the
 state from the separator on becomes ``state * (1 + scale) + shift``. This measures both, per layer and per token,
 and puts them beside the norm of a typical hidden state on validation molecules.
 

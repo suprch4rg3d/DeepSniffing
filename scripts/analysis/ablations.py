@@ -1,6 +1,6 @@
 """Where in the decoder the request acts, one layer at a time.
 
-Issue #9. The six request adapters start at exactly zero and are trained by step 2. This zeros one of them at a
+The six request adapters start at exactly zero and are trained by step 2. This zeros one of them at a
 time, on a saved generator, and measures the loss of writing a held-out molecule when it is told its own odor
 tokens. The rise in loss is how much that layer's adapter was carrying.
 

@@ -1,6 +1,6 @@
 """How the odor token embeddings move between pretraining and fine-tuning.
 
-Issue #8: the embeddings a token has before step 2 and after it. The pretrained model has never read an odor
+The embeddings a token has before step 2 and after it. The pretrained model has never read an odor
 token; after fine-tuning each one has been read as a request thousands of times.
 
     python -m scripts.analysis.embeddings [--neighbours 10]

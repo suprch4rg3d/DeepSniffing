@@ -1,6 +1,6 @@
 """Where the odor tokens sit, and whether closeness follows the data.
 
-Issue #8: the 890 odor-token embeddings before and after step 2, the Spearman correlation between the cosine of
+The 890 odor-token embeddings before and after step 2, the Spearman correlation between the cosine of
 two embeddings and the Jaccard overlap of the molecules they label, and the two maps.
 
     python -m scripts.analysis.odor_map

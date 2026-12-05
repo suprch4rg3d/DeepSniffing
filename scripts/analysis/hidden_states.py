@@ -1,6 +1,6 @@
 """The state of a molecule, conditioned and not, in three settings.
 
-Issue #11. For validation molecules that carry exactly one of eight frequent odor tokens, take the mean of the
+For validation molecules that carry exactly one of eight frequent odor tokens, take the mean of the
 last-layer state over the molecule tokens in three settings: the generator asked for the molecule's own tokens,
 the generator asked for nothing, and the frozen pretrained decoder. Project each to two dimensions and report a
 silhouette score per setting, because the picture is not the evidence.

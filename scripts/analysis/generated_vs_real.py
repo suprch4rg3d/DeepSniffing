@@ -1,6 +1,6 @@
 """What the generator writes for one odor beside the molecules that carry it.
 
-Issue #10. For one odor token, the molecules the model writes and the molecules a source actually named with that
+For one odor token, the molecules the model writes and the molecules a source actually named with that
 token, compared by weight and by Morgan similarity.
 
     python -m scripts.analysis.generated_vs_real [--samples 40]

@@ -37,7 +37,7 @@ validation molecules were used to choose settings, the test molecules and the DR
 ## Project state
 
 The repository holds the whole decoder: the data pipeline, the three training steps, the evaluation, the plots and
-the report, eight analysis scripts and thirteen notebooks. The pretrained decoder, the generator and the
+the report, eight analysis scripts and fourteen notebooks. The pretrained decoder, the generator and the
 classifier are trained and committed, with their histories, their evaluations and [the report](output/odor/report/results.md). The
 numbers and the limits are in [ODOR_TRAINING.md](ODOR_TRAINING.md).
 
@@ -67,7 +67,7 @@ DeepSniffing/
 ├── output/
 │   ├── odor/                                   Checkpoints, histories, evaluations, results.md and figures
 │   └── analysis/                               One JSON per analysis script
-├── notebooks/                                  Thirteen notebooks; the experiment runs keep their outputs
+├── notebooks/                                  Fourteen notebooks; the experiment runs keep their outputs
 ├── docs/
 │   ├── mai642_project_description.md           Course project description
 │   └── glossary.md                             The terms, from molecule tokens to macro ROC-AUC
@@ -250,8 +250,9 @@ The notebooks read the committed files and draw the figures. `00_data_overview` 
 `analysis_classifier`, `analysis_generator`, `analysis_representations`, `analysis_ablation`,
 `analysis_generated`, `analysis_hidden`, `analysis_budget` and `analysis_capacity` take one claim each.
 `final_report` is the graded document. `deepsniffing-on-colab` runs the whole pipeline on an L4, `batch-budget-experiment-on-colab` is the
-two-arm run itself, and `capacity-experiment-on-colab` compares the base and large sizes at dev scale. The last two
-keep their outputs; the others do not.
+two-arm run itself, `capacity-experiment-on-colab` compares the base and large sizes at dev scale, and
+`generated-vs-real-on-colab` writes 200 molecules for each request and draws the fingerprint maps. The last
+three keep their outputs; the others do not.
 
 ## Glossary
 

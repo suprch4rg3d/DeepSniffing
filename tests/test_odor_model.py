@@ -522,7 +522,10 @@ def test_the_sizes_build_models_that_differ(monkeypatch):
     small = sum(p.numel() for p in model_module.Decoder(VOCABULARY).parameters())
     model_module.use_size("base")
     base = sum(p.numel() for p in model_module.Decoder(VOCABULARY).parameters())
+    model_module.use_size("large")
+    large = sum(p.numel() for p in model_module.Decoder(VOCABULARY).parameters())
     assert small < base / 3
+    assert large > base * 3
 
 
 def test_a_save_keeps_the_one_before_and_a_broken_file_falls_back(tmp_path):

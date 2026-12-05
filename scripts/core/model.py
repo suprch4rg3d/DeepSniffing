@@ -21,7 +21,7 @@ D_MODEL, HEADS, LAYERS, FEEDFORWARD, DROPOUT = 256, 8, 6, 1024, 0.1
 # The sizes of the model: d_model, heads, layers, feed-forward width. A small molecule table has little to teach
 # a big model, so a smaller one is offered next to the base one.
 SIZE = "base"  # the size ``Decoder`` builds now (see ``use_size``)
-SIZES = {"base": (256, 8, 6, 1024), "small": (128, 4, 4, 512)}
+SIZES = {"base": (256, 8, 6, 1024), "small": (128, 4, 4, 512), "large": (512, 16, 8, 2048)}
 MAX_POSITIONS = 1024  # the molecule region: the longest molecule has 837 molecule tokens
 
 

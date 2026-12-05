@@ -223,7 +223,9 @@ molecules: Pyrfume's remaining odor-description datasets hold 6 molecules we do 
 - The odor token list has defects that were not fixed, because a new odor token list is a new vocabulary and so a new
   step 1: odor tokens glued together by one source (`almond bitter almond`), and `almost odorless`.
 - `<mol>` is still in the vocabulary although nothing uses it any more (removing it would renumber every token).
-- A bigger model is the open lever: step 1 stopped improving at this size.
+- A bigger model was tested at dev scale: 31.0 M parameters against 6.3 M lowered validation loss by 0.0361 after
+  eight epochs, at 2.35 times the time and 2.05 times the memory. The full-scale comparison is still open; step 1
+  stopped improving at the base size.
 
 ## The dev scale: trying an idea in minutes
 

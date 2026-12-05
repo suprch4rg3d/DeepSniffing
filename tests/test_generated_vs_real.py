@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from scripts.analysis import generated_vs_real as found
+from scripts.core import plots
 
 
 def test_the_mask_finds_rows_with_any_requested_token():
@@ -71,3 +72,25 @@ def test_the_split_counts_keep_the_held_out_pair_together():
         "dream": 0,
         "held_out": 2,
     }
+
+
+def test_the_summary_figure_writes_a_file(tmp_path):
+    report = {
+        "requests": {
+            "fruity": {
+                "similarity_to_held_out_odor": {"mean": 0.51},
+                "random_held_out_without_odor": {"mean": 0.37},
+                "empty_written_to_held_out_odor": {"mean": 0.25},
+                "exact_training_copies": {"share": 0.24},
+            },
+            "woody": {
+                "similarity_to_held_out_odor": {"mean": 0.31},
+                "random_held_out_without_odor": {"mean": 0.35},
+                "empty_written_to_held_out_odor": {"mean": 0.22},
+                "exact_training_copies": {"share": 0.10},
+            },
+        }
+    }
+    path = tmp_path / "summary.png"
+    plots.generated_vs_real_summary(report, path)
+    assert path.stat().st_size > 0

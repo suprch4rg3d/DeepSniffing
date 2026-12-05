@@ -260,6 +260,18 @@ def main(argv: list[str] | None = None) -> int:
             held = real_table["split"].isin(HELD_OUT).to_numpy()
             train = (real_table["split"] == "train").to_numpy()
             written_points = pca_points(pca, written)
+            exact = np.array([smiles in training for smiles in written], dtype=bool)
+            means = {
+                "written": entry["similarity_to_held_out_odor"]["mean"]
+                if entry["similarity_to_held_out_odor"]
+                else None,
+                "random": entry["random_held_out_without_odor"]["mean"]
+                if entry["random_held_out_without_odor"]
+                else None,
+                "empty": entry["empty_written_to_held_out_odor"]["mean"]
+                if entry["empty_written_to_held_out_odor"]
+                else None,
+            }
             path = OUTPUT_DIR / "report" / figure_name(request)
             path.parent.mkdir(parents=True, exist_ok=True)
             plots.generated_vs_real_figure(
@@ -268,7 +280,10 @@ def main(argv: list[str] | None = None) -> int:
                 real_carried,
                 train,
                 written_points,
+                exact,
                 label,
+                means if means["written"] is not None else None,
+                pca.explained_variance_ratio_,
                 path,
             )
             entry["figure"] = path.name
@@ -280,6 +295,11 @@ def main(argv: list[str] | None = None) -> int:
             f"{label}: {len(train_carried)} training and {len(held_carried)} held-out real, "
             f"{len(unique)} unique written, held-out similarity {shown}"
         )
+
+    if arguments.figures:
+        summary_path = OUTPUT_DIR / "report" / "generated_vs_real_summary.png"
+        plots.generated_vs_real_summary(report, summary_path)
+        report["summary_figure"] = summary_path.name
 
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     arguments.output.write_text(json.dumps(report, indent=1), encoding="utf-8")

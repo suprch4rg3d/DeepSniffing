@@ -199,7 +199,9 @@ poetry run python -m scripts.core --stage 1 --max-epochs 8
 ```
 
 The dev results go to `output/odor_dev`, so they never mix with the full-scale ones. Compare dev runs only with dev
-runs at the same number of epochs. Details are in [ODOR_TRAINING.md](ODOR_TRAINING.md).
+runs at the same number of epochs. `--size large` builds the 31.0 M parameter model instead of the 6.3 M base one,
+for the capacity comparison that `capacity-experiment-on-colab` runs at this scale. Details are in
+[ODOR_TRAINING.md](ODOR_TRAINING.md).
 
 ### Model development
 
@@ -247,8 +249,9 @@ tables, writes one JSON under `output/analysis/`, and several draw a figure unde
 The notebooks read the committed files and draw the figures. `00_data_overview` is the data, and
 `analysis_classifier`, `analysis_generator`, `analysis_representations`, `analysis_ablation`,
 `analysis_generated`, `analysis_hidden` and `analysis_budget` take one claim each. `final_report` is the graded
-document. `deepsniffing-on-colab` runs the whole pipeline on an L4, and `batch-budget-experiment-on-colab` is
-the two-arm run itself, the one notebook that keeps its outputs. None of the others stores outputs.
+document. `deepsniffing-on-colab` runs the whole pipeline on an L4, `batch-budget-experiment-on-colab` is the
+two-arm run itself, and `capacity-experiment-on-colab` compares the base and large sizes at dev scale. Those two
+run notebooks keep their outputs; the others do not.
 
 ## Glossary
 

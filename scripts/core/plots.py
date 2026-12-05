@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
 
 from scripts.core import classifier, generator, history, pretrain  # noqa: E402
 
@@ -366,53 +367,137 @@ def generated_vs_real_figure(
     carried: np.ndarray,
     training: np.ndarray,
     written: np.ndarray,
+    exact: np.ndarray,
     label: str,
+    means: dict | None,
+    explained: np.ndarray,
     path: Path,
 ) -> None:
-    """One request in the PCA of every real fingerprint, with the held-out and written molecules marked."""
+    """One request in the PCA of every real fingerprint, zoomed to the molecules being compared."""
     figure, ax = plt.subplots(figsize=(6.4, 4.8))
-    without = held_out & ~carried
-    ax.scatter(
-        real[without, 0],
-        real[without, 1],
-        s=7,
-        color="#D9D9D9",
-        alpha=0.55,
-        label="held-out real without the token",
+    ax.hexbin(
+        real[held_out, 0],
+        real[held_out, 1],
+        gridsize=45,
+        cmap="Greys",
+        mincnt=1,
+        alpha=0.45,
+        bins="log",
+        linewidths=0,
+        label="_nolegend_",
     )
     if carried.any():
-        with_token = held_out & carried
         ax.scatter(
-            real[with_token, 0],
-            real[with_token, 1],
-            s=16,
-            color="#1F3864",
-            alpha=0.85,
-            label="held-out real with the token",
-        )
-        in_training = training & carried
-        ax.scatter(
-            real[in_training, 0],
-            real[in_training, 1],
-            s=28,
-            facecolors="none",
-            edgecolors="#8FAADC",
-            linewidths=0.7,
-            alpha=0.8,
+            real[training & carried, 0],
+            real[training & carried, 1],
+            s=3,
+            color="#8FAADC",
+            alpha=0.18,
             label="training real with the token",
+        )
+        ax.scatter(
+            real[held_out & carried, 0],
+            real[held_out & carried, 1],
+            s=30,
+            color="#1F3864",
+            edgecolors="white",
+            linewidths=0.4,
+            alpha=0.9,
+            label="held-out real with the token",
         )
     ax.scatter(
         written[:, 0],
         written[:, 1],
-        s=18,
+        s=26,
         marker="x",
         color="#C00000",
+        linewidths=1.1,
         label="written",
     )
-    ax.set_xlabel("PCA of Morgan fingerprints, component 1")
-    ax.set_ylabel("PCA of Morgan fingerprints, component 2")
-    ax.set_title(f"{label}: real and written molecules")
-    ax.legend(frameon=False, fontsize=7.5, loc="best")
+    if exact.any():
+        ax.scatter(
+            written[exact, 0],
+            written[exact, 1],
+            s=48,
+            marker="o",
+            facecolors="none",
+            edgecolors="#C00000",
+            linewidths=0.8,
+            label="written, exact training copy",
+        )
+    focus = written
+    if carried.any():
+        focus = np.vstack([written, real[held_out & carried]])
+    if len(focus):
+        low, high = focus.min(axis=0), focus.max(axis=0)
+        span = np.maximum(high - low, 0.1)
+        ax.set_xlim(low[0] - 0.15 * span[0], high[0] + 0.15 * span[0])
+        ax.set_ylim(low[1] - 0.15 * span[1], high[1] + 0.15 * span[1])
+    ax.set_xlabel(f"PCA component 1 ({explained[0]:.0%} of variance)")
+    ax.set_ylabel(f"PCA component 2 ({explained[1]:.0%} of variance)")
+    if means:
+        title = (
+            f"{label}\nwritten {means['written']:.2f}, random {means['random']:.2f}, "
+            f"empty {means['empty']:.2f}"
+        )
+    else:
+        title = f"{label}: written molecules"
+    ax.set_title(title)
+    handles, labels = ax.get_legend_handles_labels()
+    background = Patch(facecolor="#BDBDBD", alpha=0.55, label="held-out real (density)")
+    ax.legend(
+        handles=[*handles, background],
+        labels=[*labels, background.get_label()],
+        frameon=False,
+        fontsize=7,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+        ncols=2,
+    )
+    figure.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(figure)
+
+
+def generated_vs_real_summary(report: dict, path: Path) -> None:
+    """The three similarity means and the exact-copy share, the numbers the PCA cannot carry."""
+    requests = [
+        label
+        for label, found in report["requests"].items()
+        if found.get("similarity_to_held_out_odor")
+    ]
+    if not requests:
+        return
+    labels = requests
+    x = np.arange(len(labels))
+    width = 0.26
+    series = (
+        ("similarity_to_held_out_odor", "written to held-out", "#1F3864"),
+        ("random_held_out_without_odor", "random held-out without", "#8FAADC"),
+        ("empty_written_to_held_out_odor", "empty request", "#C00000"),
+    )
+    figure, axes = plt.subplots(1, 2, figsize=(12, 4), gridspec_kw={"width_ratios": (2.2, 1)})
+    for offset, (key, name, colour) in zip((-width, 0, width), series, strict=True):
+        values = [
+            report["requests"][label].get(key)["mean"]
+            if report["requests"][label].get(key)
+            else 0.0
+            for label in labels
+        ]
+        axes[0].bar(x + offset, values, width, label=name, color=colour)
+    axes[0].set_xticks(x, labels, rotation=20, ha="right")
+    axes[0].set_ylabel("mean highest Tanimoto")
+    axes[0].set_title("written against the held-out real molecules")
+    axes[0].legend(frameon=False, fontsize=8)
+    axes[0].set_ylim(0, max(1.0, max(axes[0].get_ylim())))
+
+    share = [report["requests"][label]["exact_training_copies"]["share"] for label in labels]
+    bars = axes[1].bar(labels, share, color="#1F3864", width=0.65)
+    axes[1].bar_label(bars, fmt="%.0f%%", labels=[f"{value:.0%}" for value in share], padding=2)
+    axes[1].set_xticks(range(len(labels)), labels, rotation=20, ha="right")
+    axes[1].set_ylabel("share of written")
+    axes[1].set_title("exact training copies")
+    axes[1].set_ylim(0, max(0.3, max(share) + 0.05))
+    figure.suptitle("What the written molecules look like beside the real ones", fontsize=12)
     figure.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(figure)
 

@@ -133,3 +133,7 @@ def main(argv: list[str] | None = None) -> int:
                 include_validation=args.include_validation,
             )
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -37,8 +37,8 @@ validation molecules were used to choose settings, the test molecules and the DR
 ## Project state
 
 The repository holds the whole decoder: the data pipeline, the three training steps, the evaluation, the plots and
-the report, eight analysis scripts and ten notebooks. The pretrained decoder, the generator and the classifier are
-trained and committed, with their histories, their evaluations and [the report](output/odor/report/results.md). The
+the report, eight analysis scripts and thirteen notebooks. The pretrained decoder, the generator and the
+classifier are trained and committed, with their histories, their evaluations and [the report](output/odor/report/results.md). The
 numbers and the limits are in [ODOR_TRAINING.md](ODOR_TRAINING.md).
 
 The earlier work, which predicted odor profiles from structure, is not in the tree. It is at the git tag
@@ -67,7 +67,7 @@ DeepSniffing/
 ├── output/
 │   ├── odor/                                   Checkpoints, histories, evaluations, results.md and figures
 │   └── analysis/                               One JSON per analysis script
-├── notebooks/                                  Ten notebooks; none stores outputs
+├── notebooks/                                  Thirteen notebooks; the experiment runs keep their outputs
 ├── docs/
 │   ├── mai642_project_description.md           Course project description
 │   └── glossary.md                             The terms, from molecule tokens to macro ROC-AUC
@@ -248,10 +248,10 @@ tables, writes one JSON under `output/analysis/`, and several draw a figure unde
 
 The notebooks read the committed files and draw the figures. `00_data_overview` is the data, and
 `analysis_classifier`, `analysis_generator`, `analysis_representations`, `analysis_ablation`,
-`analysis_generated`, `analysis_hidden` and `analysis_budget` take one claim each. `final_report` is the graded
-document. `deepsniffing-on-colab` runs the whole pipeline on an L4, `batch-budget-experiment-on-colab` is the
-two-arm run itself, and `capacity-experiment-on-colab` compares the base and large sizes at dev scale. Those two
-run notebooks keep their outputs; the others do not.
+`analysis_generated`, `analysis_hidden`, `analysis_budget` and `analysis_capacity` take one claim each.
+`final_report` is the graded document. `deepsniffing-on-colab` runs the whole pipeline on an L4, `batch-budget-experiment-on-colab` is the
+two-arm run itself, and `capacity-experiment-on-colab` compares the base and large sizes at dev scale. The last two
+keep their outputs; the others do not.
 
 ## Glossary
 

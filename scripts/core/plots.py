@@ -360,6 +360,63 @@ def odor_heatmap(similarity: np.ndarray, tokens: list[str], path: Path) -> None:
     plt.close(figure)
 
 
+def generated_vs_real_figure(
+    real: np.ndarray,
+    held_out: np.ndarray,
+    carried: np.ndarray,
+    training: np.ndarray,
+    written: np.ndarray,
+    label: str,
+    path: Path,
+) -> None:
+    """One request in the PCA of every real fingerprint, with the held-out and written molecules marked."""
+    figure, ax = plt.subplots(figsize=(6.4, 4.8))
+    without = held_out & ~carried
+    ax.scatter(
+        real[without, 0],
+        real[without, 1],
+        s=7,
+        color="#D9D9D9",
+        alpha=0.55,
+        label="held-out real without the token",
+    )
+    if carried.any():
+        with_token = held_out & carried
+        ax.scatter(
+            real[with_token, 0],
+            real[with_token, 1],
+            s=16,
+            color="#1F3864",
+            alpha=0.85,
+            label="held-out real with the token",
+        )
+        in_training = training & carried
+        ax.scatter(
+            real[in_training, 0],
+            real[in_training, 1],
+            s=28,
+            facecolors="none",
+            edgecolors="#8FAADC",
+            linewidths=0.7,
+            alpha=0.8,
+            label="training real with the token",
+        )
+    ax.scatter(
+        written[:, 0],
+        written[:, 1],
+        s=18,
+        marker="x",
+        color="#C00000",
+        label="written",
+    )
+    ax.set_xlabel("PCA of Morgan fingerprints, component 1")
+    ax.set_ylabel("PCA of Morgan fingerprints, component 2")
+    ax.set_title(f"{label}: real and written molecules")
+    ax.legend(frameon=False, fontsize=7.5, loc="best")
+    figure.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(figure)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Draw the curves of a training run.")
     parser.add_argument("--stage", choices=("1", "2", "3"), default="2")

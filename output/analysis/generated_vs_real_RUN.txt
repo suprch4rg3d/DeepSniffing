@@ -1,0 +1,7 @@
+commit: 99007c87ec240dd7520635cb66010ee517e00f39
+date: 2026-12-05T23:32:28+00:00
+gpu: NVIDIA L4
+torch: 2.14.1
+rdkit: 2026.9.1
+selfies: 2.2.0
+device: cuda

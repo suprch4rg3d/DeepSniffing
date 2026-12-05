@@ -241,7 +241,7 @@ tables, writes one JSON under `output/analysis/`, and several draw a figure unde
 | `baseline.py` | What does a classic model get? | ridge on Morgan bits: ROC-AUC 0.725, 0.736 and 0.670 |
 | `embeddings.py` | Did step 2 move the odor tokens? | median move 3.1 percent, 68 percent of neighbours kept |
 | `ablations.py` | Which adapter carries the request? | +0.008 to +0.065 nats per adapter, +0.227 for all six |
-| `generated_vs_real.py` | Does it write molecules near the real ones? | fruity 0.67 against 0.68, musk 0.48 against 0.61 |
+| `generated_vs_real.py` | Does it write molecules near the real ones? | fruity 0.51 against 0.37 random; woody 0.31 against 0.35 |
 | `odor_map.py` | Do related odors sit together? | Spearman 0.018 before step 2, -0.103 after, +0.162 among shared pairs |
 | `request_layers.py` | Where does the request act? | shift norm 6.9 to 69.6, its share of the state 17 to 10 percent |
 | `hidden_states.py` | Is the odor readable from a molecule's state? | silhouette -0.005, five-nearest-neighbour vote 0.57 against 0.22 chance |

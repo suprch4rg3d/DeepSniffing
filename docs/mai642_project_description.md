@@ -63,12 +63,12 @@ Results on the held-out sets, taken from the repository's own evaluation:
 
 | set | molecules | generator loss | perplexity | gain over no odor tokens | classifier ROC-AUC |
 | --- | --- | --- | --- | --- | --- |
-| validation | 352 | 0.7062 | 2.03 | +0.224 | 0.832 |
-| test | 352 | 0.7096 | 2.03 | +0.215 | 0.812 |
-| DREAM | 468 | 0.6759 | 1.97 | +0.323 | 0.779 |
+| validation | 352 | 0.7112 | 2.04 | +0.218 | 0.832 |
+| test | 352 | 0.7124 | 2.04 | +0.212 | 0.811 |
+| DREAM | 468 | 0.6972 | 2.01 | +0.298 | 0.776 |
 
 The gain matters as much as the loss. A model that ignores its request has a gain of zero, and the
-first version of the fine-tuning did, at +0.002. Odor tokens change what is written, and on 89 percent
+first version of the fine-tuning did, at +0.002. Odor tokens change what is written, and on 90 percent
 of the test molecules and 97 percent of the DREAM molecules they make the true molecule more likely.
 
 ## 4. How the project changed, and why
@@ -101,20 +101,28 @@ results.
 It remains the project's evidence that molecular structure carries enough information about odor to
 be worth modelling at all.
 
-## 5. What is being explored next
+## 5. What the analysis found, and what is left
 
-Three directions are open, in the order they will be tried.
+Two of the three directions named when the project changed have been measured, and the batch size was
+added as a third.
 
-- **A latent space for molecules.** A conditional variational autoencoder on top of the pretrained
-  decoder, so that a molecule has a continuous vector that can be edited, interpolated and searched,
-  instead of only being generated. The decoder already injects the odor request as a scale and a
-  shift at every layer, so a latent code can use the same mechanism. The known risk is posterior
-  collapse: a strong autoregressive decoder tends to ignore the latent code unless it is trained
-  against it. This is an exploration and a negative result is a result.
-- **Reading the conditioning.** Where in the decoder the request acts, and how the odor token
-  embeddings move between the pretrained and the fine-tuned model.
-- **A larger model.** Pretraining stopped improving at 6.3 million parameters, so scale is the
-  obvious lever left for the generator.
+- **Reading the conditioning.** The request is an addition at every layer. Its shift grows from 6.9 at the
+  first layer to 69.6 at the sixth while its share of a state falls from 17 to 10 percent, zeroing the six
+  adapters costs +0.227 nats, and the odor embeddings themselves move 3.1 percent. The mean state of a
+  molecule does not form odor clusters: a five-neighbour vote is right 57 percent of the time against 22
+  percent chance.
+- **The batch size.** Four epochs at 64 texts per step took 103.4 minutes and ended at 0.8154 validation
+  loss; at 256 they took 37.6 minutes and ended at 0.8338, at 3.97 times the memory. The small batch wins
+  per epoch because it takes four times the optimizer steps, the larger one wins per minute, and the
+  attention budget never binds on molecules of this length.
+- **A latent space for molecules.** Still open. A conditional variational autoencoder on top of the
+  pretrained decoder would give a molecule a continuous vector that can be edited, interpolated and
+  searched, instead of only being generated. The adapters already inject the request as a scale and a
+  shift at every layer, so a latent code can use the same mechanism. The risk is posterior collapse: a
+  strong autoregressive decoder tends to ignore the latent code unless it is trained against it. A
+  negative result is a result.
+- **A larger model.** Still open. Pretraining stopped improving at 6.3 million parameters, so scale is
+  the lever left for the generator; the batch experiment does not answer it.
 
 ## 6. Limits
 

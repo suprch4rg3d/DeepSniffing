@@ -115,6 +115,10 @@ added as a third.
   loss; at 256 they took 37.6 minutes and ended at 0.8338, at 3.97 times the memory. The small batch wins
   per epoch because it takes four times the optimizer steps, the larger one wins per minute, and the
   attention budget never binds on molecules of this length.
+- **Written beside real molecules.** On the L4, 200 molecules for each of five single tokens were compared with
+  the held-out validation and test molecules. The written molecules were closer to the held-out carriers than a
+  random held-out set for fruity (0.51 against 0.37), musk (0.48 against 0.21), sulfurous (0.33 against 0.24) and
+  minty (0.40 against 0.25); woody reversed (0.31 against 0.35). Exact training copies were 10 to 24 percent.
 - **A latent space for molecules.** Still open. A conditional variational autoencoder on top of the
   pretrained decoder would give a molecule a continuous vector that can be edited, interpolated and
   searched, instead of only being generated. The adapters already inject the request as a scale and a

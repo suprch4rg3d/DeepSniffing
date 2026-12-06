@@ -3,7 +3,7 @@
 Computers already see, hear, and talk. We're teaching them to _smell_.
 
 Predicting odors from molecular structures, and generating molecules from odors.
-Semester project for MAI642 Deep Learning.
+Semester project for MAI642 Deep Learning, MSc in Artificial Intelligence, University of Cyprus.
 
 ## Project overview
 
@@ -28,7 +28,8 @@ test. RDKit is used to parse and canonicalize structures and to check what the m
 A model is judged only by the data we have: the probability it gives held-out molecules when told their own odor
 tokens (generator), and the ROC-AUC of naming their odor tokens (classifier). Nothing the model writes is judged by a
 rule of ours, because one odor can describe countless molecules and a molecule that lacks a label is not wrong. The
-details, the results and the limits are in [ODOR_TRAINING.md](ODOR_TRAINING.md).
+current account is [the final report](notebooks/final_report.ipynb); [ODOR_TRAINING.md](ODOR_TRAINING.md) is a legacy
+technical reference.
 
 The repository contains scripts for preparing the data, training the three steps, measuring them, and reviewing
 the results. Model results should be considered alongside the split and the evaluation method used: the
@@ -39,10 +40,17 @@ validation molecules were used to choose settings, the test molecules and the DR
 The repository holds the whole decoder: the data pipeline, the three training steps, the evaluation, the plots and
 the report, eight analysis scripts and fourteen notebooks. The pretrained decoder, the generator and the
 classifier are trained and committed, with their histories, their evaluations and [the report](output/odor/report/results.md). The
-numbers and the limits are in [ODOR_TRAINING.md](ODOR_TRAINING.md).
+current numbers and limits are in [the final report](notebooks/final_report.ipynb); `ODOR_TRAINING.md` is kept as a legacy
+technical reference.
 
 The earlier work, which predicted odor profiles from structure, is not in the tree. It is at the git tag
 `archive/structure-to-odor-profile`, and the material no commit holds is on that release.
+
+## Documentation state
+
+`README.md`, `docs/glossary.md`, `docs/mai642_project_description.md` and `notebooks/final_report.ipynb` are current.
+`ODOR_TRAINING.md` is a legacy technical reference from the first decoder write-up. It predates the batch, capacity
+and held-out generated comparisons; use the final report and the analysis notebooks for current results.
 
 ## Repository layout
 
@@ -66,13 +74,13 @@ DeepSniffing/
 ├── tests/                                      Tests of the pipeline, the model, the steps and the analyses
 ├── output/
 │   ├── odor/                                   Checkpoints, histories, evaluations, results.md and figures
-│   └── analysis/                               One JSON per analysis script
-├── notebooks/                                  Fourteen notebooks; the experiment runs keep their outputs
+│   └── analysis/                               One JSON per analysis script, plus the experiment results
+├── notebooks/                                  Fourteen notebooks; the analyses and experiment runs keep their outputs
 ├── docs/
 │   ├── mai642_project_description.md           Course project description
 │   └── glossary.md                             The terms, from molecule tokens to macro ROC-AUC
 ├── RUN.txt                                     Commit, date, GPU and versions of the committed run
-├── ODOR_TRAINING.md                            Data, training, scoring, results and limits
+├── ODOR_TRAINING.md                            Legacy technical reference; the final report is current
 ├── pyproject.toml, poetry.lock                  Poetry project and locked versions
 ├── requirements.txt                            Pip dependency list
 ├── LICENSE                                     MIT, for the code
@@ -160,9 +168,9 @@ The scripts create (in `data/processed/odor/` unless a path says otherwise):
 - `dropped.csv`: every source row that was left out, with the reason (for example, PubChem has no CID for it).
 - `odor_dataset.csv`: the fine-tuning set: `cid`, `smiles`, `odor_tokens`, `sources`, `selfies` and `split`
   (6,344 train, 352 validation, 352 test and 468 dream).
-- `structures.csv`: the pretraining set: `cid`, `smiles`, `selfies`, `source` and `split` (3,422,276 train and 5,017
-  validation molecules; the source is `pubchem`, `odor` for the 6,344 training molecules of the fine-tuning set, or
-  `other`).
+- `structures.csv`: the pretraining set: `cid`, `smiles`, `selfies`, `source` and `split` (about 3.42 million training
+  and 5,024 validation molecules; the exact count moves by a few structures between PubChem rebuilds. The source is
+  `pubchem`, `odor` for the 6,344 training molecules of the fine-tuning set, or `other`).
 - `vocabulary.json`: the 2,077 tokens: 6 special, 1,181 molecule tokens and 890 odor tokens.
 - `stage1_tokens.npy`, `stage1_offsets.npy`, `stage1_split.npy` and `stage1_tokens.json`: the pretraining molecules
   as token numbers, where each one starts, its split, and the vocabulary they were packed with.
@@ -189,8 +197,8 @@ are rebuilt by the two commands above and are in `.gitignore`.
 
 ### Optional: a small copy for quick tests
 
-A full pretraining epoch takes about seven minutes, so ideas are tried first on a small fixed copy of the data: 500,000
-pretraining molecules, with the same validation molecules, fine-tuning data and vocabulary.
+A full pretraining epoch takes about nine minutes at 256 texts per step, so ideas are tried first on a small fixed copy
+of the data: 500,000 pretraining molecules, with the same validation molecules, fine-tuning data and vocabulary.
 
 ```bash
 poetry run python -m scripts.preprocessing.odor_dev      # builds data/processed/odor_dev, about a minute
@@ -200,8 +208,8 @@ poetry run python -m scripts.core --stage 1 --max-epochs 8
 
 The dev results go to `output/odor_dev`, so they never mix with the full-scale ones. Compare dev runs only with dev
 runs at the same number of epochs. `--size large` builds the 31.0 M parameter model instead of the 6.3 M base one,
-for the capacity comparison that `capacity-experiment-on-colab` runs at this scale. Details are in
-[ODOR_TRAINING.md](ODOR_TRAINING.md).
+for the capacity comparison that `capacity-experiment-on-colab` runs at this scale. The current capacity numbers are in
+[the final report](notebooks/final_report.ipynb); `ODOR_TRAINING.md` has the legacy pipeline details.
 
 ### Model development
 
@@ -240,7 +248,7 @@ tables, writes one JSON under `output/analysis/`, and several draw a figure unde
 | `eda.py` | What is in the data? | 7,516 molecules, 890 odor tokens, 211 on a single molecule |
 | `baseline.py` | What does a classic model get? | ridge on Morgan bits: ROC-AUC 0.725, 0.736 and 0.670 |
 | `embeddings.py` | Did step 2 move the odor tokens? | median move 3.1 percent, 68 percent of neighbours kept |
-| `ablations.py` | Which adapter carries the request? | +0.008 to +0.065 nats per adapter, +0.227 for all six |
+| `ablations.py` | Which adapter carries the request? | +0.0075 to +0.065 nats per adapter, +0.227 for all six |
 | `generated_vs_real.py` | Does it write molecules near the real ones? | fruity 0.51 against 0.37 random; woody 0.31 against 0.35 |
 | `odor_map.py` | Do related odors sit together? | Spearman 0.018 before step 2, -0.103 after, +0.162 among shared pairs |
 | `request_layers.py` | Where does the request act? | shift norm 6.9 to 69.6, its share of the state 17 to 10 percent |
@@ -251,8 +259,8 @@ The notebooks read the committed files and draw the figures. `00_data_overview` 
 `analysis_generated`, `analysis_hidden`, `analysis_budget` and `analysis_capacity` take one claim each.
 `final_report` is the graded document. `deepsniffing-on-colab` runs the whole pipeline on an L4, `batch-budget-experiment-on-colab` is the
 two-arm run itself, `capacity-experiment-on-colab` compares the base and large sizes at dev scale, and
-`generated-vs-real-on-colab` writes 200 molecules for each request and draws the fingerprint maps. The last
-three keep their outputs; the others do not.
+`generated-vs-real-on-colab` writes 200 molecules for each request and draws the fingerprint maps. Those three and
+every analysis notebook keep their outputs; `final_report` and `deepsniffing-on-colab` do not.
 
 ## Glossary
 

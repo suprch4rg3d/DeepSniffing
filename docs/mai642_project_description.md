@@ -103,8 +103,8 @@ be worth modelling at all.
 
 ## 5. What the analysis found, and what is left
 
-Two of the three directions named when the project changed have been measured, and the batch size was
-added as a third.
+The question named when the project changed has been measured from several directions, and the batch
+size and capacity were added as further checks.
 
 - **Reading the conditioning.** The request is an addition at every layer. Its shift grows from 6.9 at the
   first layer to 69.6 at the sixth while its share of a state falls from 17 to 10 percent, zeroing the six

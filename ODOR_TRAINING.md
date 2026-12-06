@@ -1,3 +1,6 @@
+> **Legacy reference.** This note predates the batch, capacity and held-out generated comparisons. The final report
+> and the analysis notebooks are the current account.
+
 # The odor decoder: data, training, evaluation and what was found
 
 The decoder (`scripts/core/`) is a small GPT over molecule tokens and odor tokens. **Its job is to write a

@@ -51,6 +51,7 @@ The earlier work, which predicted odor profiles from structure, is not in the tr
 `README.md`, `docs/glossary.md`, `docs/mai642_project_description.md` and `notebooks/final_report.ipynb` are current.
 `ODOR_TRAINING.md` is a legacy technical reference from the first decoder write-up. It predates the batch, capacity
 and held-out generated comparisons; use the final report and the analysis notebooks for current results.
+`references.bib` holds the papers behind the data and the methods; the final report lists them with their DOIs.
 
 ## Repository layout
 
@@ -79,6 +80,7 @@ DeepSniffing/
 ├── docs/
 │   ├── mai642_project_description.md           Course project description
 │   └── glossary.md                             The terms, from molecule tokens to macro ROC-AUC
+├── references.bib                              Papers behind the data and the methods
 ├── RUN.txt                                     Commit, date, GPU and versions of the committed run
 ├── ODOR_TRAINING.md                            Legacy technical reference; the final report is current
 ├── pyproject.toml, poetry.lock                  Poetry project and locked versions

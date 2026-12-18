@@ -1,5 +1,9 @@
 # DeepSniffing
 
+<p align="center">
+  <img src="demo/assets/title.png" alt="DeepSniffing wordmark" width="540">
+</p>
+
 Computers already see, hear, and talk. We're teaching them to _smell_.
 
 Predicting odors from molecular structures, and generating molecules from odors.

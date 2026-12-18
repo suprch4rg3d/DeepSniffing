@@ -26,12 +26,16 @@ ds-prepare = "scripts.data.prepare_data:main"
 ds-build = "scripts.preprocessing.build_odor:main"
 # Training and evaluation
 ds-train = "scripts.core.train:main"
+# Demo
+ds-demo = "demo.demo:main"
+ds-demo-server = "demo.server:main"
 
 [tool.poetry]
 # Console scripts require the project to be installable. Poetry installs it in
 # editable mode, so the entry points below always run the working tree.
 package-mode = true
-packages = [{ include = "scripts" }]
+packages = [{ include = "scripts" }, { include = "demo" }]
+exclude = ["demo/out"]
 
 
 

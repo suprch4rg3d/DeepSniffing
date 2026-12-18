@@ -240,6 +240,21 @@ poetry run python -m scripts.core.plots --stage 2             # the curves of a 
 poetry run python -m scripts.core.report                      # results.md and the figures of the evaluations
 ```
 
+### Demo
+
+The committed generator and classifier run on CPU. The demo has two directions: odor words to a molecule, and a
+molecule to odor words.
+
+```bash
+poetry run ds-demo write fruity --count 3
+poetry run ds-demo read "COc1cc(C=O)ccc1O"
+poetry run ds-demo-server --open
+```
+
+`ds-demo-server` opens a local page with two cards that update after every request. `demo/README.md` has the
+options, the saved examples and the caveats. The demo uses the real checkpoints. The static images are saved
+model output, not hand-written examples.
+
 ## Analysis
 
 `scripts/analysis/` holds the measurements behind the notebooks. Each script reads the committed checkpoints or
